@@ -1,0 +1,45 @@
+import { NextPage } from 'next';
+
+import Button from '@/components/common/parts/Button';
+import { usePokemon } from '@/hooks/usePokemon';
+
+const Page: NextPage = () => {
+  const { pokemon, error, fetchPokemon, handleChangeSetQuery, query } = usePokemon();
+  return (
+    <div className="mx-auto mt-8 max-w-4xl">
+      <div className="flex justify-center">
+        <div>
+          {/* 入力フォーム */}
+          <div>
+            <input
+              type="text"
+              className="rounded-md border px-3 py-2 outline-none"
+              placeholder="ポケモンの名前を入力"
+              value={query}
+              onChange={handleChangeSetQuery}
+            />
+            {error && <p className="mt-2 text-base text-red-500">{error}</p>}
+          </div>
+
+          {/* ポケモンの情報*/}
+          <div className="mt-4 text-center text-base">
+            <h3>{pokemon?.name}</h3>
+            <div className="mt-2 flex justify-center">
+              <img src={pokemon?.sprites.front_default} alt={pokemon?.name} />
+            </div>
+            <p className="mt-2">タイプ: {pokemon?.types.map((t) => t.type.name).join(',')}</p>
+            <p>高さ: {pokemon?.height}</p>
+            <p>重さ: {pokemon?.weight}</p>
+          </div>
+
+          {/* 検索 */}
+          <div className="flex justify-center">
+            <Button variant="primary" label="検索" className="mt-4" onClick={fetchPokemon} />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Page;
